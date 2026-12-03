@@ -1,6 +1,6 @@
 cask "gitvelo" do
-  version "0.8.0-beta.2"
-  sha256 "4ab69b4ac4ed5a5e4b72ff705e835b90af727393dbaa827ad928b2b15fd66e17"
+  version "0.8.0-beta.3"
+  sha256 "ef41e6ea80ad1b101566fcfdb3cc2ca368456341a5f4386c5d9bf59b715d6cf4"
   # GitVelo updates itself on standalone macOS builds. Declaring this lets
   # Homebrew compare the installed app bundle instead of the Caskroom record,
   # so an in-app update is not reported as outdated.
@@ -22,5 +22,7 @@ cask "gitvelo" do
     run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/gitvelo.app"], must_succeed: false
   end
 
-  zap trash: "~/.config/gitvelo"
+  # macOS data lives in Application Support. The legacy path is listed too so
+  # uninstalling removes files left by beta builds that used it.
+  zap trash: ["~/Library/Application Support/GitVelo", "~/.config/gitvelo"]
 end
