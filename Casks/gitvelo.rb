@@ -1,6 +1,6 @@
 cask "gitvelo" do
-  version "0.8.0-beta.1"
-  sha256 "b503d3d1d74568940b73c35a5d2b9d53151011874d224e8e76668ea8f18a964a"
+  version "0.8.0-beta.2"
+  sha256 "4ab69b4ac4ed5a5e4b72ff705e835b90af727393dbaa827ad928b2b15fd66e17"
   # GitVelo updates itself on standalone macOS builds. Declaring this lets
   # Homebrew compare the installed app bundle instead of the Caskroom record,
   # so an in-app update is not reported as outdated.
